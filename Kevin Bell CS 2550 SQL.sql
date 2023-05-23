@@ -1,0 +1,64 @@
+--Kevin Bell
+--CS 2550 SQL
+--Dr. Ball
+--Assignment #1
+--Summer 2023
+
+--1. 
+SELECT CUSTFIRSTNAME, CUSTLASTNAME 
+FROM customer
+ORDER BY CUSTLASTNAME, CUSTFIRSTNAME;
+
+--2. 
+SELECT EMPFIRSTNAME, EMPLASTNAME
+FROM EMPLOYEE
+WHERE EMPLASTNAME LIKE 'J%'
+ORDER BY EMPLASTNAME ASC, EMPFIRSTNAME ASC;
+
+--3. 
+SELECT custno AS "Customer", custfirstname ||' '||custlastname AS "FullName", custcity AS City, custstate AS ST, custzip AS "Zip"
+FROM customer
+WHERE custcity = 'Seattle' AND custstate = 'WA'
+ORDER BY custzip, "FullName";
+
+--4. 
+SELECT prodno, prodname AS "Product Name", prodmfg AS "MANUFACTURER", prodprice AS "Price"
+FROM product
+WHERE prodprice > 50.00
+ORDER BY prodprice DESC;
+
+--5.
+SELECT empfirstname || ' ' || emplastname AS EMPLOYEENAME, empphone AS PHONE, empcommrate AS "Commission"
+FROM employee
+WHERE empcommrate >= 0.02 AND empcommrate <= 0.04
+ORDER BY empcommrate, empphone;
+
+--6.
+SELECT ORDNO AS "Order", CUSTNO AS "Customer", EMPNO AS "employee", ORDNAME AS "Recipient", ORDCITY AS "City", ORDSTATE AS "state"
+FROM ORDERTBL
+WHERE ORDCITY IN ('Seattle', 'Denver') AND ORDSTATE IN ('WA', 'CO')
+ORDER BY ORDNO;
+
+--7.
+SELECT ORDNO AS "Order", PRODNO AS "Product", QTY AS Quantity
+FROM ORDLINE
+WHERE QTY IN (10, 5, 3)
+ORDER BY QTY DESC, ORDNO ASC;
+
+--8.
+SELECT ORDNO, ORDDATE AS ORDERDATE, ORDNAME AS RECIPIENT, ORDSTREET AS STREET, ORDCITY AS CITY, ORDSTATE AS ST
+FROM ORDERTBL
+WHERE ORDNAME LIKE '%y%'
+ORDER BY ORDNO;
+
+--9.
+SELECT PRODNO, PRODNAME AS PRODUCTNAME, PRODMFG AS MANUFACTURER, PRODPRICE AS PRICE, PRODNEXTSHIPDATE AS NEXT_SHIP_DATE
+FROM PRODUCT
+WHERE PRODNEXTSHIPDATE IS NOT NULL
+ORDER BY PRICE;
+
+--10.
+SELECT DISTINCT ORDCITY AS CITY
+FROM ORDERTBL
+ORDER BY CITY;
+
